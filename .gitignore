@@ -1,0 +1,10 @@
+node_modules/
+*.pem
+*.crx
+*.log
+.DS_Store
+# notes and plans stay local
+.superpowers/
+docs/plans/
+plans/
+*.local.md

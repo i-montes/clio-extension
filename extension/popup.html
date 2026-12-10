@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 260px; font: 13px/1.4 system-ui, sans-serif; color: #2b2118; background: #f7f1e6; }
+  .wrap { padding: 14px; display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: 14px; font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #b9ad99; }
+  .dot.ok { background: #4f8a4b; }
+  .dot.off { background: #8a3b2e; }
+  button { all: unset; cursor: pointer; text-align: center; padding: 8px; border-radius: 8px; background: #2b2118; color: #f7f1e6; font-weight: 600; }
+  button.resume { background: #c48c40; color: #2b2118; }
+  small { color: #6d6253; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Clio Browser</h1>
+  <div class="row"><span id="dot" class="dot"></span><span id="status">…</span></div>
+  <button id="toggle">Pause Clio</button>
+  <small id="detail"></small>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fixture form</title>
+<style>
+  body { font: 15px sans-serif; margin: 20px; }
+  #cover { position: relative; display: inline-block; }
+  #cover .veil { position: absolute; inset: 0; background: rgba(0,0,0,.2); }
+  #drop { width: 160px; height: 60px; border: 2px dashed #888; }
+  #drag { width: 80px; padding: 8px; background: #fc6; }
+  .tall { height: 1800px; background: linear-gradient(#fff, #ddd); }
+  #pick-real { display: none; }
+</style>
+</head>
+<body>
+  <h1>Signup</h1>
+  <nav><a href="/page2.html">Second page</a></nav>
+  <form id="f" onsubmit="event.preventDefault(); document.getElementById('submitted').textContent = 'submitted:' + new FormData(this).get('name');">
+    <label>Name <input name="name" id="name"></label>
+    <label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com">
+    <input name="pw" type="password" aria-label="Password">
+    <textarea name="bio" aria-label="Bio"></textarea>
+    <select name="country" aria-label="Country"><option value="">Choose</option><option value="co">Colombia</option><option value="mx">Mexico</option></select>
+    <label><input type="checkbox" name="terms"> I agree</label>
+    <label><input type="radio" name="plan" value="free"> Free</label>
+    <label><input type="radio" name="plan" value="pro"> Pro</label>
+    <div contenteditable="true" aria-label="Notes" id="notes" style="border:1px solid #999;min-height:20px"></div>
+    <button type="submit">Save</button>
+  </form>
+  <p id="submitted"></p>
+  <button id="counter" onclick="this.dataset.n = (+this.dataset.n || 0) + 1; this.textContent = 'Clicked ' + this.dataset.n">Click me</button>
+  <button id="dbl" ondblclick="this.textContent = 'Double!'">Double click me</button>
+  <button onclick="document.getElementById('dlg').textContent = confirm('Sure?') ? 'yes' : 'no'">Ask</button>
+  <span id="dlg"></span>
+  <input id="keys" aria-label="Key log" onkeydown="window.__keys = (window.__keys || []).concat(event.key + (event.ctrlKey ? '+ctrl' : ''))">
+  <input type="file" id="file" aria-label="Attach" onchange="document.getElementById('fname').textContent = [...this.files].map(f => f.name).join(',')">
+  <span id="fname"></span>
+  <input type="file" id="pick-real" onchange="document.getElementById('fname2').textContent = [...this.files].map(f => f.name).join(',')">
+  <button id="pick" onclick="document.getElementById('pick-real').click()">Choose file</button>
+  <span id="fname2"></span>
+  <div id="drag" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'moved')">Drag me</div>
+  <div id="drop" role="region" aria-label="Drop zone" ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.textContent = 'dropped:' + event.dataTransfer.getData('text/plain')">Drop here</div>
+  <span id="cover"><button id="covered" onclick="this.textContent='covered clicked'">Under veil</button><span class="veil"></span></span>
+  <button id="later" onclick="setTimeout(() => { const p = document.createElement('p'); p.textContent = 'Loaded later'; document.body.appendChild(p); }, 600)">Load later</button>
+  <my-widget></my-widget>
+  <iframe id="same" src="/frame.html" style="width:300px;height:80px"></iframe>
+  <iframe id="cross" src="" style="width:300px;height:80px"></iframe>
+  <div class="tall"></div>
+  <button id="bottom">Bottom button</button>
+  <script>
+    customElements.define('my-widget', class extends HTMLElement {
+      constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<button onclick="this.textContent=\'shadow ok\'">Shadow button</button>'; }
+    });
+    // Cross-origin frame: same server reached through the other loopback name.
+    const other = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1';
+    document.getElementById('cross').src = `http://${other}:${location.port}/frame.html?cross=1`;
+  </script>
+</body>
+</html>

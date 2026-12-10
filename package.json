@@ -1,0 +1,24 @@
+{
+  "name": "clio-extension",
+  "version": "0.1.0",
+  "description": "Let an AI agent see and use your real Chrome/Chromium: tabs, snapshots with refs, real clicks and typing, forms, uploads. Extension + native host + MCP server + CLI.",
+  "type": "module",
+  "bin": {
+    "clio-browser": "bin/clio-browser.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "extension/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["mcp", "browser", "chrome", "chromium", "extension", "agent", "automation"],
+  "license": "MIT"
+}

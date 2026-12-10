@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Clio Browser",
+  "version": "0.1.0",
+  "description": "Lets Clio see and use your browser: tabs, pages, clicks, typing, forms and uploads.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAodPH5RG3gfnRREH5gCaRioG2xT3rs+UAG3fao1E0LglsyFsm9e+gN8GdeDX95V0gsxrTvhkGfLj2yvS8G3S/NfKDPuWRQWPqIkpsQ4L2PXh2qJC153gCQ1f3d977+TzwdFq7T5FAJUgrjSt050uQQJF9GYT7S9w746wFTb5RbsgxZCIIizPpjExdNVnQTYdTf7QQigchj/rwhXZN/GY1h0zk97+afkqOPFmymvvMxjvs7z8bMKKyy0+Zfnvsa9lNsUyVHmpbXGh+zgn4XEi8FKo0UX240YYdMbnOl2xrFKxdDg40p5UHltUzMae9VwSIIRfs5jWeAY0/OD6qNWl4ZQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "webNavigation",
+    "downloads"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": { "default_title": "Clio Browser", "default_popup": "popup.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
