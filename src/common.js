@@ -7,7 +7,7 @@ export const VERSION = '0.1.0';
 
 export function stateDir() {
   const base = process.env.XDG_STATE_HOME || path.join(os.homedir(), '.local', 'state');
-  return path.join(base, 'clio-extension');
+  return path.join(base, 'dev.clio.browser');
 }
 
 export function socketPath() {

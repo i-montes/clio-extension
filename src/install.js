@@ -21,7 +21,7 @@ function browserDirs() {
 
 function launcherPath() {
   const base = process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share');
-  return path.join(base, 'clio-extension', 'clio-browser-host');
+  return path.join(base, 'dev.clio.browser', 'clio-browser-host');
 }
 
 export function install({ extensionId = EXTENSION_ID } = {}) {
@@ -38,14 +38,19 @@ export function install({ extensionId = EXTENSION_ID } = {}) {
     allowed_origins: [`chrome-extension://${extensionId}/`],
   };
   const done = [];
+  const failed = [];
   for (const dir of browserDirs()) {
     if (!fs.existsSync(dir)) continue;
-    const target = path.join(dir, 'NativeMessagingHosts');
-    fs.mkdirSync(target, { recursive: true });
-    fs.writeFileSync(path.join(target, `${HOST_NAME}.json`), JSON.stringify(manifest, null, 2) + '\n');
-    done.push(dir);
+    try {
+      const target = path.join(dir, 'NativeMessagingHosts');
+      fs.mkdirSync(target, { recursive: true });
+      fs.writeFileSync(path.join(target, `${HOST_NAME}.json`), JSON.stringify(manifest, null, 2) + '\n');
+      done.push(dir);
+    } catch (e) {
+      failed.push(`${dir}: ${e.code || e.message}`);
+    }
   }
-  return { launcher, browsers: done, extensionDir: path.join(ROOT, 'extension'), extensionId };
+  return { launcher, browsers: done, failed, extensionDir: path.join(ROOT, 'extension'), extensionId };
 }
 
 export function uninstall() {

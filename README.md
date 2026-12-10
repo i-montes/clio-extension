@@ -79,7 +79,7 @@ npm test     # starts a throwaway headless Chrome with the extension and drives 
 
 ## Security
 
-The extension can do anything you can do in your browser. The native host only accepts this extension's id, and the socket lives in `~/.local/state/clio-extension/` with mode `0600`. Pause it from the popup or the Stop button whenever you want.
+The extension can do anything you can do in your browser. The native host only accepts this extension's id, and the socket lives in `~/.local/state/dev.clio.browser/` with mode `0600`. Pause it from the popup or the Stop button whenever you want.
 
 ## License
 
