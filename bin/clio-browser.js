@@ -52,6 +52,7 @@ async function main() {
     const r = (await import('../src/install.js')).install();
     console.log(`Native host: ${r.launcher}`);
     console.log(r.browsers.length ? `Registered for:\n  ${r.browsers.join('\n  ')}` : 'No Chromium-based browser profile found.');
+    if (r.failed.length) console.log(`Could not register for:\n  ${r.failed.join('\n  ')}`);
     console.log(`\nNow open chrome://extensions, turn on Developer mode, "Load unpacked" and pick:\n  ${r.extensionDir}\nExtension id: ${r.extensionId}`);
     return;
   }
